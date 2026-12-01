@@ -1,0 +1,45 @@
+name: Deploy slides to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Slidev 53 needs Node 22.22 or newer
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          # the browser is only needed for PDF export, not for the website
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      # Slidev writes the build next to the deck: decks/website-builder-launch/dist
+      - run: npx slidev build decks/website-builder-launch/slides.md --base /website-builder-launch/ --out dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: decks/website-builder-launch/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

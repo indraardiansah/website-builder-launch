@@ -1,0 +1,73 @@
+/* Deck-specific styles. Slidev loads style.css from the deck folder automatically. */
+
+/* ---------- Brand ribbon (global-bottom.vue) ---------- */
+/* Slides are see-through so the ribbon behind them shows; it replaces the
+   layouts' own shapes on the cover and end slides. */
+.slidev-layout { background: transparent; }
+.slidev-layout.cover > .aio-shapes,
+.slidev-layout.end > .aio-shapes { display: none; }
+
+/* ---------- Quiet type: solid titles, sentence-case labels ---------- */
+html .slidev-layout.aio-gradient-h1 .aio-content > h1,
+html .slidev-layout.aio-gradient-h1 .aio-content > .col-header > h1,
+html .slidev-layout .text-gradient {
+  background-image: none;
+  color: var(--aio-ink);
+  -webkit-text-fill-color: currentColor;
+}
+html .slidev-layout .text-gradient { color: var(--aio-purple); }
+html .slidev-layout .aio-content h1 { font-weight: 600; }
+html .slidev-layout .aio-eyebrow,
+html .slidev-layout .aio-card .aio-card-eyebrow,
+html .slidev-layout .aio-stat .aio-stat-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Meet the Website Builder: words on the left, the editor large on the right */
+.editor-slide .aio-content { position: relative; }
+.editor-slide h1 { max-width: 34%; }
+.wb-lead { margin: 16px 0 0; max-width: 34%; font-size: 1.3rem; line-height: 1.35; color: var(--aio-ink); }
+.slidev-layout .wb-handled { max-width: 32%; margin: 32px 0 0; }
+.slidev-layout .wb-handled > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--aio-muted);
+}
+.slidev-layout .wb-handled > li::before { content: none; }
+.wb-handled b { color: var(--aio-ink); font-weight: 600; }
+.wb-handled svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--aio-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.editor-slide .wb-editor { position: absolute; left: 37%; right: 0; top: 72px; bottom: 16px; }
+
+/* Closing: verdict and recommendation on the left, the purple callback card
+   (components/ClosingCard.vue) on the right */
+.closing .aio-content { display: flex; flex-direction: column; }
+.closing-grid { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; padding-bottom: 16px; }
+/* the title sits in the left column, so the card can run the full height beside it */
+.closing-text { display: flex; flex-direction: column; }
+.closing-text h1 { margin: 0; }
+.closing-text .rec-lead { margin-top: auto !important; }
+/* clear the ribbon's hook in the top-right corner */
+.closing-grid > .closing-card { margin-top: 64px; }
+.slidev-layout .rec-lead { margin: 0 0 0; font-size: 1.55rem; line-height: 1.35; color: var(--aio-ink); }
+.slidev-layout .reasons { margin: 32px 0 4px; }
+.slidev-layout .reasons > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--aio-muted);
+}
+.slidev-layout .reasons > li::before { content: none; }
+.reasons b { font-weight: 600; color: var(--aio-ink); }
+.reasons svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: var(--aio-purple); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
