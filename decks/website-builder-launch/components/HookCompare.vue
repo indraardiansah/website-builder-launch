@@ -12,11 +12,14 @@ import { computed, ref } from 'vue'
 import { animate, stagger } from 'motion'
 import { onSlideEnter, onSlideLeave, useNav, useSlideContext } from '@slidev/client'
 
+// public files, prefixed with the site's base path (e.g. /website-builder-launch/ on GitHub Pages)
+const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`
+
 const oldSteps = ['Find a developer', 'Agree on a design', 'Build the pages', 'Add every product', 'Fix what broke', 'Finally go live']
 const categories = [
-  { name: 'Appliances', img: '/cat-appliances.png' },
-  { name: 'Furniture', img: '/cat-furniture.png' },
-  { name: 'Mattresses', img: '/cat-mattresses.png' },
+  { name: 'Appliances', img: asset('cat-appliances.png') },
+  { name: 'Furniture', img: asset('cat-furniture.png') },
+  { name: 'Mattresses', img: asset('cat-mattresses.png') },
 ]
 
 const root = ref<HTMLElement>()

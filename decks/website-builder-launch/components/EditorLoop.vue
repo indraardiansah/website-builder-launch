@@ -13,6 +13,9 @@
 import { onBeforeUnmount, ref } from 'vue'
 import { onSlideEnter, onSlideLeave, useNav, useSlideContext } from '@slidev/client'
 
+// public files, prefixed with the site's base path (e.g. /website-builder-launch/ on GitHub Pages)
+const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`
+
 const names: Record<string, string> = {
   hero: 'Hero',
   cats: 'Categories',
@@ -24,14 +27,14 @@ const MOVED = ['hero', 'promo', 'cats', 'best']
 const HEADING_OLD = 'Welcome to Maple Home'
 const HEADING_NEW = 'Shop the summer sale'
 const categories = [
-  { name: 'Appliances', img: '/cat-appliances.png' },
-  { name: 'Furniture', img: '/cat-furniture.png' },
-  { name: 'Mattresses', img: '/cat-mattresses.png' },
+  { name: 'Appliances', img: asset('cat-appliances.png') },
+  { name: 'Furniture', img: asset('cat-furniture.png') },
+  { name: 'Mattresses', img: asset('cat-mattresses.png') },
 ]
 const products = [
-  { img: '/cat-appliances.png', price: '$1,899' },
-  { img: '/cat-furniture.png', price: '$749' },
-  { img: '/cat-mattresses.png', price: '$1,099' },
+  { img: asset('cat-appliances.png'), price: '$1,899' },
+  { img: asset('cat-furniture.png'), price: '$749' },
+  { img: asset('cat-mattresses.png'), price: '$1,099' },
 ]
 
 // final frame (what export shows)
